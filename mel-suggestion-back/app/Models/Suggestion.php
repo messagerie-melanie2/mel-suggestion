@@ -79,8 +79,8 @@ class Suggestion extends Model
           } else {
             $votes_up++;
           }
-     
-          if ($vote->user_email == $session_user->email || (isset($session_user->sub) && $vote->user_email == $session_user->sub)) {
+          $sub = $session_user->sub ?? null;
+          if ($vote->user_email == $session_user->email || ($sub !== null && $vote->user_email == $sub)) {
             $suggestion->voted = true;
             $suggestion->voted_type = $vote->type;
             $suggestion->vote_id = $vote->id;
