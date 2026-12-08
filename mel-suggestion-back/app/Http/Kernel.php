@@ -50,12 +50,14 @@ class Kernel extends HttpKernel
     ],
 
     'secured_api' => [
-      \App\Http\Middleware\CheckUserAuthenticated::class
+      // \App\Http\Middleware\CheckUserAuthenticated::class
+      //un seul contrôle lié à la session Bnum pour toutes les routes protégées
+      \App\Http\Middleware\AuthenticateSuggestionUser::class
     ],
 
-    'user' => [
-      \App\Http\Middleware\DetectAuthContext::class
-    ]
+    // 'user' => [
+    //   \App\Http\Middleware\DetectAuthContext::class
+    // ]
   ];
 
   /**

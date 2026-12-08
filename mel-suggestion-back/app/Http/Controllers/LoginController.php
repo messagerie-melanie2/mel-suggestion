@@ -36,7 +36,7 @@ class LoginController extends Controller
    */
   public function disconnect(Request $request)
   {
-    session()->forget('suggestion_user');
+    session()->forget('suggestion_user', 'rc_fingerprint');
 
     return response()->json("Disconnected");
   }
