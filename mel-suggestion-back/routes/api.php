@@ -32,3 +32,4 @@ Route::group(['middleware' => ['api', 'user']], function () {
   Route::get('user', [UserController::class, 'index']);
   Route::get('disconnect', [LoginController::class, 'disconnect']);
 });
+

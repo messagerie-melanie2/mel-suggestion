@@ -48,6 +48,7 @@ class Kernel extends HttpKernel
       'throttle:api',
       \Illuminate\Routing\Middleware\SubstituteBindings::class,
     ],
+    
 
     'secured_api' => [
       \App\Http\Middleware\CheckUserAuthenticated::class
