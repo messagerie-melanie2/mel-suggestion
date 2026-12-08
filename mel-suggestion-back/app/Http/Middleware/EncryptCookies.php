@@ -12,6 +12,7 @@ class EncryptCookies extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        //Cookie du Bnum , non chiffré par Laravel maintenant lu par AuthenticateSuggestionUser
+        AuthenticateSuggestionUser::COOKIE,  //'roundcube_sessid'
     ];
 }

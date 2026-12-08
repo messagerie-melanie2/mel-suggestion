@@ -18,6 +18,14 @@
         </include>
     </coverage>
     <php>
+        <!-- Tests E2/M1 : en ligne de commande, session_start() ne doit envoyer ni cookie ni en-tête -->
+        <ini name="session.use_cookies" value="0"/>
+        <ini name="session.cache_limiter" value=""/>
+        <!-- Sessions PHP en fichiers pendant les tests, même si le conteneur utilise redis : on ne touche pas au Bnum -->
+        <ini name="session.save_handler" value="files"/>
+        <ini name="session.save_path" value="/tmp"/>
+        <!-- Toute fermeture de session écrit (pas d'écriture « paresseuse ») : rend le test M1 dev significatif -->
+        <ini name="session.lazy_write" value="0"/>
         <server name="APP_ENV" value="testing"/>
         <server name="BCRYPT_ROUNDS" value="4"/>
         <server name="CACHE_DRIVER" value="array"/>
