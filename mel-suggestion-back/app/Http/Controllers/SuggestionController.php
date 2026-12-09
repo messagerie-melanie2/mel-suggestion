@@ -120,7 +120,7 @@ class SuggestionController extends Controller
 
     $suggestion->save();
 
-     $suggestion->my_suggestion = CurrentUser::owns($user, $suggestion);;
+    $suggestion->my_suggestion = CurrentUser::owns($user, $suggestion);;
 
     return response()->json(Suggestion::countVote($suggestion));
   }
@@ -134,14 +134,14 @@ class SuggestionController extends Controller
    */
   public function updateState(Request $request, $id)
   {
-     $user = CurrentUser::get();
+    $user = CurrentUser::get();
     abort_unless(CurrentUser::isModerator($user), 403);
 
     $suggestion = Suggestion::where('instance', config('suggestion.instance'))->findOrFail($id);
 
     $request->validate([
-      'state' => 'required',
-      'comment' => '',
+      'state' => 'required|in:moderate,vote,validate,refused',
+      'comment' => 'nullable|string|max:5000',
     ]);
 
     $suggestion->state = $request->get('state');

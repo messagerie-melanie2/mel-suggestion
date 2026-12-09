@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Suggestion;
+use App\Models\Vote;
 
 /**
  * Utilisateur courant et règles d'autorisation sur les suggestions (audit C2).
@@ -36,6 +37,31 @@ final class CurrentUser
             strtolower((string) $suggestion->user_email),
             strtolower((string) $user->email)
         );
+    }
+
+
+    /**
+     * Le vote appartient-il à l'utilisateur ?
+     *
+     * Même règle que VoteController::store() : le votant est enregistré avec son sub
+     * en mode OIDC anonymisé, sinon avec son email. On compare donc avec les deux,
+     * sans tenir compte de la casse, et jamais avec une valeur vide (sub absent en mode Bnum).
+     */
+    public static function ownsVote(object $user, Vote $vote): bool
+    {
+        $owner = strtolower(trim((string) $vote->user_email));
+        if ($owner === '') {
+            return false;
+        }
+
+        foreach ([$user->email ?? null, $user->sub ?? null] as $identifier) {
+            $identifier = strtolower(trim((string) $identifier));
+            if ($identifier !== '' && hash_equals($owner, $identifier)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

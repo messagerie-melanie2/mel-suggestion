@@ -18,10 +18,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::group(['middleware' => ['api', 'secured_api']], function () {
-  Route::apiResource('suggestions', SuggestionController::class);
+  Route::apiResource('suggestions', SuggestionController::class)->except(['show']);
   Route::put('suggestions/state/{id}', [SuggestionController::class, 'updateState']);
   Route::get('text', [SuggestionController::class, 'getText']);
-  Route::apiResource('votes', VoteController::class);
+  Route::apiResource('votes', VoteController::class)->except(['index', 'show']);
 });
 
 Route::group(['middleware' => ['api']], function () {
