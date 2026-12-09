@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Vote;
+use App\Support\CurrentUser;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
@@ -11,17 +12,17 @@ use Illuminate\Support\Facades\Crypt;
 
 class VoteController extends Controller
 {  
-  /**
-   * Display a listing of the votes.
-   *
-   * @return \Illuminate\Http\Response
-   */
-  public function index()
-  {
-    $votes = Vote::all();
+  // /**
+  //  * Display a listing of the votes.
+  //  *
+  //  * @return \Illuminate\Http\Response
+  //  */
+  // public function index()
+  // {
+  //   $votes = Vote::all();
 
-    return response()->json($votes);
-  }
+  //   return response()->json($votes);
+  // }
 
   /**
    * Store a newly vote in storage.
@@ -33,10 +34,8 @@ class VoteController extends Controller
    */
   public function store(Request $request, Session $session)
   {
-    $user = New User();
-    if (session()->has('suggestion_user')) {
-      $user = json_decode(session()->get('suggestion_user'));
-    }
+    $user = CurrentUser::get();
+    
     $request->validate([
       'suggestion_id' => 'required'
     ]);
@@ -67,22 +66,13 @@ class VoteController extends Controller
    */
   public function update(Request $request, $id)
   {
+    $user = CurrentUser::get();
     $vote = Vote::findOrFail($id);
+
+    abort_unless(CurrentUser::ownsVote($user, $vote), 403);
     $vote->type = $request->get('type');
     $vote->save();
 
-    return response()->json($vote);
-  }
-
-  /**
-   * Display the specified vote.
-   *
-   * @param  int  $id
-   * @return \Illuminate\Http\Response
-   */
-  public function show($id)
-  {
-    $vote = Vote::findOrFail($id);
     return response()->json($vote);
   }
 
@@ -94,7 +84,9 @@ class VoteController extends Controller
    */
   public function destroy($id)
   {
+    $user = CurrentUser::get();
     $vote = Vote::findOrFail($id);
+    abort_unless(CurrentUser::ownsVote($user, $vote), 403);
     $vote->delete();
 
     return response()->json("destroyed");
