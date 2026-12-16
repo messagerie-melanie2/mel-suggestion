@@ -10,7 +10,8 @@
     "homepage": "https://github.com/facade/ignition",
     "license": "MIT",
     "require": {
-        "php": "^7.2.5|^8.0",
+        "php": "^7.3|^8.0",
+        "fruitcake/laravel-cors": "^2.0",
         "ext-json": "*",
         "ext-mbstring": "*",
         "facade/flare-client-php": "^1.9.1",
@@ -22,6 +23,8 @@
         "ext-curl": "*"
     },
     "require-dev": {
+        "facade/ignition": "^2.5",
+        "fakerphp/faker": "^1.9.1",
         "friendsofphp/php-cs-fixer": "^2.14",
         "livewire/livewire": "^2.4",
         "mockery/mockery": "^1.3",
